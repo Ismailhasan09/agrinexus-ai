@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
+// Round 1 build: a fully static, frontend-only prototype.
+// `output: "export"` emits plain HTML/CSS/JS in `out/` — no server, no API routes.
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
   turbopack: {
     rules: {
       "*.css": {
