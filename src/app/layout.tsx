@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Anek_Bangla, Bricolage_Grotesque, Hind_Siliguri, Inter, JetBrains_Mono } from "next/font/google";
+import { LangSync } from "@/components/LangToggle";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
@@ -22,7 +23,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="bn"
-      data-lang="bn"
       suppressHydrationWarning
       className={`${bricolage.variable} ${inter.variable} ${anek.variable} ${hind.variable} ${jetbrains.variable} h-full antialiased`}
     >
@@ -34,7 +34,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <LangSync />
+        {children}
+      </body>
     </html>
   );
 }

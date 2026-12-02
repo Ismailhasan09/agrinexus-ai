@@ -1,5 +1,28 @@
 "use client";
 
+import { useEffect } from "react";
+
+/**
+ * Re-applies the saved language after React has loaded. The inline script in
+ * layout.tsx sets it before first paint, but if React has to re-render the
+ * page (e.g. a host injects markup into <head>, causing a hydration mismatch)
+ * the <html> attributes are reset — this puts the choice back.
+ */
+export function LangSync() {
+  useEffect(() => {
+    try {
+      const l = localStorage.getItem("agx-lang");
+      if (l === "en" || l === "bn") {
+        document.documentElement.dataset.lang = l;
+        document.documentElement.lang = l;
+      }
+    } catch {
+      /* storage unavailable — keep the default */
+    }
+  }, []);
+  return null;
+}
+
 /** বাংলা / English switch. The choice is kept in this browser only (localStorage). */
 export function setLang(lang: "bn" | "en") {
   const el = document.documentElement;
